@@ -1,0 +1,73 @@
+SISTEMA DE INVENTARIO Y SOPORTE - CENTRO DE COMPUTO
+
+Este proyecto es un sistema web transaccional desarrollado con Laravel bajo el patron de arquitectura MVC (Modelo-Vista-Controlador). Permite gestionar eficientemente el hardware de un centro de computo, sus ubicaciones fisicas y el historial de mantenimiento tecnico.
+
+CARACTERISTICAS PRINCIPALES
+
+Gestion de Ubicaciones: Registro de areas del centro de computo con capacidad asignada.
+
+Catalogo de Hardware (Equipos): Control de inventario con asignacion dinamica a ubicaciones mediante llaves foraneas.
+
+Bitacora de Mantenimientos: Registro de servicios preventivos y correctivos vinculados al historial de equipos especificos.
+
+Integridad de Datos: Implementacion de validaciones y eliminacion en cascada para evitar registros huerfanos.
+
+TECNOLOGIAS UTILIZADAS
+
+Backend: PHP y framework Laravel
+
+Base de Datos: MySQL (Eloquent ORM y Migraciones)
+
+Frontend: HTML5, CSS3, y plantillas Blade
+
+GUIA DE INSTALACION Y EJECUCION LOCAL
+
+Si deseas ejecutar este proyecto en tu propia maquina, sigue las siguientes instrucciones paso a paso.
+
+Requisitos previos
+Asegurate de tener instalados en tu equipo:
+
+PHP y Composer (Gestor de dependencias de PHP).
+
+Un entorno de servidor local (como XAMPP, Laragon, WAMP) con MySQL.
+
+Git para clonar el repositorio.
+
+Pasos para levantar el proyecto
+
+Paso A: Clonar el repositorio
+Abre tu terminal y ejecuta:
+git clone https://github.com/Ismael-MDi/Inventario-Centro-de-Computo.git
+cd Inventario-Centro-de-Computo
+
+Paso B: Instalar dependencias
+Dado que la carpeta vendor no se incluye en el repositorio por seguridad, debes descargar las dependencias de Laravel ejecutando:
+composer install
+
+Paso C: Configurar el entorno (.env)
+Laravel necesita un archivo oculto con tus credenciales locales. Crea una copia del archivo de ejemplo ejecutando:
+cp .env.example .env
+(En Windows usando CMD puedes usar: copy .env.example .env)
+
+Abre ese nuevo archivo .env en tu editor de codigo y configura la conexion a la base de datos. Asegurate de haber creado previamente una base de datos vacia en tu phpMyAdmin (por ejemplo, llamada inventario_cc):
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=inventario_cc
+DB_USERNAME=root
+DB_PASSWORD=
+
+Paso D: Generar la llave de la aplicacion
+Para que el sistema de encriptacion de Laravel funcione, genera una llave de seguridad con:
+php artisan key:generate
+
+Paso E: Migrar la Base de Datos
+No es necesario importar archivos SQL manualmente. Laravel construira las tablas y las relaciones en cascada ejecutando:
+php artisan migrate
+
+Paso F: Iniciar el servidor
+Finalmente, levanta el servidor de desarrollo local:
+php artisan serve
+
+El sistema estara completamente funcional y disponible en tu navegador ingresando a:
+http://127.0.0.1:8000
